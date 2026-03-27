@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "画像ズームポップアップ",
+  "version": "1.0.0",
+  "description": "右クリックメニューから画像を最大化表示するChrome拡張機能",
+  "permissions": [
+    "contextMenus",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "css": ["popup.css"]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

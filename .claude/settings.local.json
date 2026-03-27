@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/00_coding/**)",
+      "Bash(powershell -Command \"Compress-Archive -Path ''image-zoom-extension/*'' -DestinationPath ''image-zoom-extension.zip'' -Force\")",
+      "Bash(powershell -Command \"Get-Item ''C:/00_coding/image-zoom-extension.zip'' | Select-Object Name, Length\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ls /tmp/ss_*)",
+      "Bash(find /tmp -name *.jpg -newer /tmp -maxdepth 2)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(python -c \"import playwright\")",
+      "Bash(npx playwright:*)"
+    ]
+  }
+}

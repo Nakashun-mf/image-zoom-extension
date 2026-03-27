@@ -1,0 +1,30 @@
+【Title】
+Image Zoom Popup
+
+【Short description (up to 132 chars)】
+Right-click any image to view it full-screen with zoom, pan, and auto high-resolution support.
+
+【Detailed description】
+A lightweight extension that lets you instantly view any image on a webpage at full size — no new tabs, no clutter.
+
+■ How to use
+Right-click any image → click "🔍 Zoom Image". That's it.
+
+■ Features
+· Full-screen overlay with a clean dark background
+· Smooth zoom in/out with mouse wheel or toolbar buttons
+· Drag to pan when zoomed in
+· One-click reset to original size
+· Download the image directly from the overlay
+· Automatically resolves high-resolution URLs for Google, Shopify, WordPress, and more
+· Close instantly with Esc key or by clicking outside the image
+
+■ Privacy
+This extension does not collect or transmit any data.
+All processing happens locally in your browser.
+
+【Category】
+Photos / Productivity
+
+【Language】
+English

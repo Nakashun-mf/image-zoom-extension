@@ -1,0 +1,142 @@
+/* ===== 画像ズームポップアップ ===== */
+
+#img-zoom-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0,0,0,0.90) !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  backdrop-filter: blur(6px) !important;
+  animation: imgZoomFadeIn 0.18s ease !important;
+}
+
+@keyframes imgZoomFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== ツールバー（上部固定） ===== */
+.img-zoom-toolbar {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 14px !important;
+  background: rgba(255,255,255,0.07) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+  z-index: 1 !important;
+}
+
+.img-zoom-btn {
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(255,255,255,0.20) !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  width: 40px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.12s, border-color 0.12s !important;
+  font-family: sans-serif !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.img-zoom-btn:hover {
+  background: rgba(255,255,255,0.22) !important;
+  border-color: rgba(255,255,255,0.40) !important;
+}
+
+.img-zoom-download {
+  width: auto !important;
+  padding: 0 14px !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  background: rgba(80,180,255,0.18) !important;
+  border-color: rgba(80,180,255,0.35) !important;
+}
+
+.img-zoom-download:hover {
+  background: rgba(80,180,255,0.32) !important;
+  border-color: rgba(80,180,255,0.6) !important;
+}
+
+.img-zoom-download span {
+  display: inline !important;
+}
+
+.img-zoom-close-btn {
+  font-size: 14px !important;
+  opacity: 0.75 !important;
+}
+
+.img-zoom-close-btn:hover {
+  opacity: 1 !important;
+  background: rgba(255,80,80,0.25) !important;
+  border-color: rgba(255,80,80,0.5) !important;
+}
+
+/* ===== スクロール可能キャンバス ===== */
+.img-zoom-canvas {
+  flex: 1 !important;
+  overflow: auto !important;
+  position: relative !important;
+  /* 中央寄せはJSで padding を動的に制御する */
+}
+
+/* ===== 画像ラッパー ===== */
+.img-zoom-wrapper {
+  display: inline-block !important;  /* コンテンツサイズぴったりに縮む */
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.img-zoom-wrapper.img-zoom-visible {
+  opacity: 1 !important;
+}
+
+/* ===== 画像本体 ===== */
+.img-zoom-image {
+  display: block !important;
+  max-width: none !important;        /* スケール後にクリップされないよう解除 */
+  max-height: none !important;
+  object-fit: contain !important;
+  border-radius: 4px !important;
+  box-shadow: 0 16px 50px rgba(0,0,0,0.6) !important;
+  transform-origin: top left !important;  /* パディング計算と合わせる */
+  image-rendering: -webkit-optimize-contrast !important;
+  image-rendering: crisp-edges !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+/* ===== スピナー ===== */
+.img-zoom-spinner {
+  width: 44px !important;
+  height: 44px !important;
+  border: 3px solid rgba(255,255,255,0.15) !important;
+  border-top-color: #fff !important;
+  border-radius: 50% !important;
+  animation: imgZoomSpin 0.75s linear infinite !important;
+  margin: auto !important;
+}
+
+@keyframes imgZoomSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== エラー ===== */
+.img-zoom-error {
+  color: #ff8080 !important;
+  font-family: sans-serif !important;
+  font-size: 14px !important;
+  padding: 20px !important;
+}
+
