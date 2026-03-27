@@ -10,7 +10,8 @@
       "Bash(npx --yes playwright --version)",
       "Bash(python -c \"import playwright\")",
       "Bash(npx playwright:*)",
-      "Bash(python -c \":*)"
+      "Bash(python -c \":*)",
+      "WebFetch(domain:developer.chrome.com)"
     ]
   }
 }

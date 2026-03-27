@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "画像ズームポップアップ",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "右クリックメニューから画像を最大化表示するChrome拡張機能",
+  "description": "__MSG_extDescription__",
+  "default_locale": "ja",
   "permissions": [
     "contextMenus",
     "scripting",

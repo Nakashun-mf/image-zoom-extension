@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Image Zoom Popup"
+  },
+  "extDescription": {
+    "message": "Right-click any image to view it full-screen with zoom, pan, and download support."
+  },
+  "menuItemTitle": {
+    "message": "🔍 Zoom Image"
+  }
+}

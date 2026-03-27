@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "画像ズームポップアップ"
+  },
+  "extDescription": {
+    "message": "右クリックメニューから画像を最大化表示するChrome拡張機能"
+  },
+  "menuItemTitle": {
+    "message": "🔍 画像を拡大表示"
+  }
+}

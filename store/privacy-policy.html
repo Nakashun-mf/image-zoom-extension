@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プライバシーポリシー - 画像ズームポップアップ</title>
+<title>Privacy Policy - Image Zoom Popup</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -36,20 +36,41 @@
   }
   header .icon { font-size: 22px; }
   header .name { font-size: 15px; font-weight: 600; }
-  header .badge {
+  .lang-toggle {
     margin-left: auto;
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
+    display: flex;
+    gap: 4px;
+  }
+  .lang-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
     border-radius: 20px;
-    padding: 2px 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .lang-btn:hover:not(.active) {
+    border-color: rgba(255,255,255,0.25);
+    color: var(--text);
   }
   main {
     max-width: 720px;
     margin: 0 auto;
     padding: 56px 24px 80px;
   }
+  /* 言語ブロック切り替え */
+  .lang-ja, .lang-en { display: none; }
+  body.ja .lang-ja  { display: block; }
+  body.en .lang-en  { display: block; }
+
   h1 {
     font-size: 26px;
     font-weight: 700;
@@ -120,67 +141,144 @@
 <header>
   <div class="inner">
     <span class="icon">🔍</span>
-    <span class="name">画像ズームポップアップ</span>
-    <span class="badge">Chrome 拡張機能</span>
+    <span class="name">Image Zoom Popup</span>
+    <div class="lang-toggle">
+      <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">日本語</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
   </div>
 </header>
 
 <main>
-  <h1>プライバシーポリシー</h1>
-  <p class="subtitle">最終更新日: 2026年3月27日</p>
 
-  <section>
-    <h2>概要</h2>
-    <div class="highlight">
-      本拡張機能は、ユーザーのデータを一切収集・保存・送信しません。
-      すべての処理はお使いのブラウザ内でのみ行われます。
-    </div>
-  </section>
+  <!-- ===== 日本語 ===== -->
+  <div class="lang-ja">
+    <h1>プライバシーポリシー</h1>
+    <p class="subtitle">最終更新日: 2026年3月28日</p>
 
-  <section>
-    <h2>収集する情報</h2>
-    <div class="card">
-      <ul>
-        <li>個人情報の収集は行いません</li>
-        <li>閲覧履歴・クリック履歴の記録は行いません</li>
-        <li>画像URLや表示内容を外部サーバーに送信しません</li>
-        <li>クッキーや localStorage を使用しません</li>
-        <li>アナリティクスや広告トラッキングは使用しません</li>
-      </ul>
-    </div>
-  </section>
+    <section>
+      <h2>概要</h2>
+      <div class="highlight">
+        本拡張機能は、ユーザーのデータを一切収集・保存・送信しません。
+        すべての処理はお使いのブラウザ内でのみ行われます。
+      </div>
+    </section>
 
-  <section>
-    <h2>権限の使用目的</h2>
-    <div class="card">
-      <ul>
-        <li><strong>contextMenus</strong> — 画像の右クリックメニューに「拡大表示」項目を追加するためだけに使用します</li>
-        <li><strong>scripting</strong> — 右クリックされたタブにズームUIを表示するためだけに使用します</li>
-        <li><strong>downloads</strong> — ユーザーが保存ボタンを押したときに画像をダウンロードするためだけに使用します</li>
-      </ul>
-    </div>
-  </section>
+    <section>
+      <h2>収集する情報</h2>
+      <div class="card">
+        <ul>
+          <li>個人情報の収集は行いません</li>
+          <li>閲覧履歴・クリック履歴の記録は行いません</li>
+          <li>画像URLや表示内容を外部サーバーに送信しません</li>
+          <li>クッキーや localStorage を使用しません</li>
+          <li>アナリティクスや広告トラッキングは使用しません</li>
+        </ul>
+      </div>
+    </section>
 
-  <section>
-    <h2>第三者への情報提供</h2>
-    <p>本拡張機能は、いかなる第三者とも情報を共有・販売・提供しません。</p>
-  </section>
+    <section>
+      <h2>権限の使用目的</h2>
+      <div class="card">
+        <ul>
+          <li><strong>contextMenus</strong> — 画像の右クリックメニューに「拡大表示」項目を追加するためだけに使用します</li>
+          <li><strong>activeTab</strong> — ユーザーが右クリックした瞬間にのみ、そのタブにズームUIを表示するために使用します</li>
+          <li><strong>scripting</strong> — UIスクリプト・スタイルの動的注入に使用します</li>
+          <li><strong>downloads</strong> — ユーザーが保存ボタンを押したときに画像をダウンロードするためだけに使用します</li>
+        </ul>
+      </div>
+    </section>
 
-  <section>
-    <h2>外部サービスについて</h2>
-    <p>本拡張機能自体はいかなる外部サーバーとも通信しません。
-    ただし、ユーザーが閲覧中のWebページ上の画像URLに対してブラウザが行う通常のリクエストは、各Webサイトのプライバシーポリシーに従います。</p>
-  </section>
+    <section>
+      <h2>第三者への情報提供</h2>
+      <p>本拡張機能は、いかなる第三者とも情報を共有・販売・提供しません。</p>
+    </section>
 
-  <section>
-    <h2>お問い合わせ</h2>
-    <p>本ポリシーに関するご質問は、Chrome Web Store のサポートページからお問い合わせください。</p>
-  </section>
+    <section>
+      <h2>外部サービスについて</h2>
+      <p>本拡張機能自体はいかなる外部サーバーとも通信しません。
+      ただし、ユーザーが閲覧中のWebページ上の画像URLに対してブラウザが行う通常のリクエストは、各Webサイトのプライバシーポリシーに従います。</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p>本ポリシーに関するご質問は、Chrome Web Store のサポートページからお問い合わせください。</p>
+    </section>
+  </div>
+
+  <!-- ===== English ===== -->
+  <div class="lang-en">
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Last updated: March 28, 2026</p>
+
+    <section>
+      <h2>Overview</h2>
+      <div class="highlight">
+        This extension does not collect, store, or transmit any user data.
+        All processing happens locally within your browser.
+      </div>
+    </section>
+
+    <section>
+      <h2>Data Collection</h2>
+      <div class="card">
+        <ul>
+          <li>No personal information is collected</li>
+          <li>No browsing or click history is recorded</li>
+          <li>No image URLs or page content is sent to external servers</li>
+          <li>No cookies or localStorage are used</li>
+          <li>No analytics or advertising tracking is used</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Permission Usage</h2>
+      <div class="card">
+        <ul>
+          <li><strong>contextMenus</strong> — Used solely to add a "Zoom Image" item to the right-click menu on images</li>
+          <li><strong>activeTab</strong> — Used solely to display the zoom UI in the tab where the user right-clicked, only at the moment of that action</li>
+          <li><strong>scripting</strong> — Used to dynamically inject the UI script and styles into the active tab</li>
+          <li><strong>downloads</strong> — Used solely to download an image when the user clicks the save button</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Third-Party Sharing</h2>
+      <p>This extension does not share, sell, or provide any information to third parties.</p>
+    </section>
+
+    <section>
+      <h2>External Services</h2>
+      <p>This extension itself does not communicate with any external servers.
+      However, normal browser requests to image URLs on pages you visit are subject to the respective website's privacy policy.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>For questions about this policy, please contact us through the Chrome Web Store support page.</p>
+    </section>
+  </div>
+
 </main>
 
 <footer>
-  &copy; 2026 画像ズームポップアップ — Privacy Policy
+  &copy; 2026 Image Zoom Popup — Privacy Policy
 </footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  }
+
+  // ブラウザ言語に合わせて初期表示を決定
+  const browserLang = navigator.language.startsWith('ja') ? 'ja' : 'en';
+  setLang(browserLang);
+</script>
 
 </body>
 </html>

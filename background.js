@@ -2,7 +2,7 @@
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "zoomImage",
-    title: "🔍 画像を拡大表示",
+    title: chrome.i18n.getMessage("menuItemTitle"),
     contexts: ["image"]
   });
 });

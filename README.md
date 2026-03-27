@@ -1,6 +1,8 @@
-# 🔍 画像ズームポップアップ
+# 🔍 Image Zoom Popup
 
-Webページの画像を右クリック一発で全画面ズーム表示するChrome拡張機能。
+A Chrome extension that displays any image full-screen with a single right-click.
+
+[日本語版はこちら](README_ja.md)
 
 ![Chrome Web Store](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)
@@ -8,79 +10,82 @@ Webページの画像を右クリック一発で全画面ズーム表示するCh
 
 ---
 
-## 機能
+## Features
 
-- **右クリック → 拡大表示** — コンテキストメニューから即座に起動
-- **ホイールズーム** — マウスホイールでなめらかにズームイン/アウト
-- **ドラッグパン** — 拡大時にドラッグで画像を移動
-- **ツールバー操作** — `−` / `↺` / `+` ボタンでズーム調整・等倍リセット
-- **ダウンロード** — 保存ボタンでそのままローカルに保存（クロスオリジン対応）
-- **高解像度URL自動解決** — Google / Shopify / WordPress などのサムネイルURLから元画像を自動取得
-- **キーボード対応** — `Esc` で閉じる
+- **Right-click → Zoom** — Launch instantly from the context menu
+- **Wheel zoom** — Smooth zoom in/out with the mouse wheel
+- **Drag to pan** — Move around the image when zoomed in
+- **Toolbar controls** — `−` / `↺` / `+` buttons for zoom and reset
+- **Download** — Save the image directly from the overlay (cross-origin supported)
+- **Auto high-res URL** — Automatically resolves full-resolution images on Google, Shopify, WordPress, and more
+- **Keyboard support** — Press `Esc` to close
 
-## スクリーンショット
+## Screenshot
 
-![スクリーンショット](store/screenshot_01.png)
+![Screenshot](store/screenshot_01.png)
 
-## インストール
+## Installation
 
-### Chrome Web Store（推奨）
+### Chrome Web Store (recommended)
 
-> *(公開後にリンクを追加)*
+> *(Link will be added after publishing)*
 
-### 手動インストール（開発者向け）
+### Manual install (for developers)
 
-1. このリポジトリをクローン
+1. Clone this repository
    ```bash
    git clone https://github.com/nakashun-mf/iEx_image-zoom.git
    ```
-2. Chrome で `chrome://extensions` を開く
-3. **デベロッパーモード** をオン
-4. **パッケージ化されていない拡張機能を読み込む** → クローンしたフォルダを選択
+2. Open `chrome://extensions` in Chrome
+3. Enable **Developer mode**
+4. Click **Load unpacked** → select the cloned folder
 
-## 使い方
+## Usage
 
-1. 任意のWebページで画像を**右クリック**
-2. **「🔍 画像を拡大表示」** をクリック
-3. 全画面オーバーレイで画像が表示される
+1. Right-click any image on a webpage
+2. Select **"🔍 Zoom Image"**
+3. The image opens in a full-screen overlay
 
-| 操作 | アクション |
+| Action | Result |
 |---|---|
-| マウスホイール | ズームイン / ズームアウト |
-| ドラッグ | 拡大中に画像を移動 |
-| `↺` ボタン | 等倍にリセット |
-| 保存ボタン | 画像をダウンロード |
-| `Esc` / オーバーレイ外クリック | 閉じる |
+| Mouse wheel | Zoom in / out |
+| Drag | Pan while zoomed in |
+| `↺` button | Reset to original size |
+| Save button | Download the image |
+| `Esc` / click outside | Close |
 
-## 権限
+## Permissions
 
-| 権限 | 用途 |
+| Permission | Purpose |
 |---|---|
-| `contextMenus` | 右クリックメニューへの項目追加 |
-| `activeTab` | 右クリック操作時のみ、そのタブにUIを注入 |
-| `scripting` | UIスクリプト・スタイルの動的注入 |
-| `downloads` | クロスオリジン画像のダウンロード |
+| `contextMenus` | Add item to the right-click menu |
+| `activeTab` | Access the tab only when the user explicitly right-clicks |
+| `scripting` | Dynamically inject UI script and styles |
+| `downloads` | Download cross-origin images |
 
-広範囲のホスト権限（`host_permissions`）は使用していません。
+No broad host permissions (`host_permissions`) are used.
 
-## プライバシー
+## Privacy
 
-ユーザーデータの収集・送信は一切行いません。すべての処理はブラウザ内のみで完結します。
+No user data is collected or transmitted. All processing happens locally in your browser.
 
-→ [プライバシーポリシー](store/privacy-policy.html)
+→ [Privacy Policy](store/privacy-policy.html)
 
-## ファイル構成
+## File Structure
 
 ```
 image-zoom-extension/
-├── manifest.json       # 拡張機能設定（Manifest V3）
-├── background.js       # Service Worker（コンテキストメニュー・注入処理）
-├── content.js          # ズームUIの生成・操作
-├── popup.css           # オーバーレイのスタイル
+├── manifest.json         # Extension config (Manifest V3)
+├── background.js         # Service Worker (context menu & injection)
+├── content.js            # Zoom UI logic
+├── popup.css             # Overlay styles
 ├── icon16.png
 ├── icon48.png
 ├── icon128.png
-└── store/              # Chrome Web Store 登録素材
+├── _locales/             # i18n
+│   ├── ja/messages.json
+│   └── en/messages.json
+└── store/                # Chrome Web Store assets
     ├── screenshot_01.png
     ├── promo_440x280.png
     ├── description_ja.txt
@@ -89,6 +94,6 @@ image-zoom-extension/
     └── privacy-policy.html
 ```
 
-## ライセンス
+## License
 
 MIT
