@@ -6,22 +6,12 @@
   "permissions": [
     "contextMenus",
     "scripting",
-    "downloads"
-  ],
-  "host_permissions": [
-    "https://*/*",
-    "http://*/*"
+    "downloads",
+    "activeTab"
   ],
   "background": {
     "service_worker": "background.js"
   },
-  "content_scripts": [
-    {
-      "matches": ["https://*/*", "http://*/*"],
-      "js": ["content.js"],
-      "css": ["popup.css"]
-    }
-  ],
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",

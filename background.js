@@ -51,6 +51,8 @@ function resolveHighResUrl(srcUrl) {
 }
 
 // 右クリックメニューがクリックされたときの処理
+// activeTab 権限により、ユーザーが右クリックした瞬間にそのタブへのアクセスが許可される。
+// content_scripts による常時注入はせず、必要なときだけ動的注入する。
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === "zoomImage" && info.srcUrl) {
     const highResUrl = resolveHighResUrl(info.srcUrl);
@@ -61,8 +63,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     };
 
     try {
+      // 同じページで2回目以降はすでに注入済みなのでそのまま送信
       await chrome.tabs.sendMessage(tab.id, payload);
     } catch (e) {
+      // 初回: スクリプトとスタイルを注入してから送信
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
       await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ["popup.css"] });
       await chrome.tabs.sendMessage(tab.id, payload);
