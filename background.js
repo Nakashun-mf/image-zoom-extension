@@ -74,14 +74,57 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 });
 
+/**
+ * MIMEタイプから拡張子を返す（ドット付き）
+ * 不明な場合は空文字列を返す
+ */
+function mimeToExt(mimeType) {
+  const map = {
+    "image/jpeg":    ".jpg",
+    "image/jpg":     ".jpg",
+    "image/png":     ".png",
+    "image/gif":     ".gif",
+    "image/webp":    ".webp",
+    "image/svg+xml": ".svg",
+    "image/bmp":     ".bmp",
+    "image/tiff":    ".tiff",
+    "image/avif":    ".avif",
+    "image/heic":    ".heic",
+    "image/heif":    ".heif",
+  };
+  const base = mimeType.split(";")[0].trim().toLowerCase();
+  return map[base] || "";
+}
+
+/**
+ * ファイル名に拡張子がなければ HEAD リクエストで Content-Type を取得し、
+ * 拡張子を補ってからダウンロードする
+ */
+async function downloadWithExtension(url, filename) {
+  let finalFilename = filename;
+
+  if (!/\.[a-zA-Z]{2,5}$/.test(filename)) {
+    try {
+      const res = await fetch(url, { method: "HEAD" });
+      const contentType = res.headers.get("Content-Type") || "";
+      const ext = mimeToExt(contentType);
+      if (ext) finalFilename = filename + ext;
+    } catch (e) {
+      // フォールバック: 拡張子なしのままダウンロード
+    }
+  }
+
+  chrome.downloads.download({
+    url,
+    filename: finalFilename,
+    saveAs: false
+  });
+}
+
 // content.js からのダウンロードリクエストを処理
 // （クロスオリジン画像を chrome.downloads API 経由でダウンロードする）
 chrome.runtime.onMessage.addListener((message) => {
   if (message.action === "downloadImage") {
-    chrome.downloads.download({
-      url: message.url,
-      filename: message.filename,
-      saveAs: false
-    });
+    downloadWithExtension(message.url, message.filename);
   }
 });
