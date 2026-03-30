@@ -147,9 +147,23 @@ function showImagePopup(originalUrl, highResUrl) {
   // 画像読み込み
   function getFilename(url) {
     try {
-      const pathname = new URL(url).pathname;
-      const name = decodeURIComponent(pathname.split("/").pop());
-      return name && /\.[a-zA-Z]{2,5}$/.test(name) ? name : "image";
+      const parsed = new URL(url);
+      const name = decodeURIComponent(parsed.pathname.split("/").pop());
+      if (name && /\.[a-zA-Z]{2,5}$/.test(name)) return name;
+
+      // パスに拡張子がない場合、クエリパラメータからフォーマットを推定する
+      // 例: ?format=jpeg, ?type=png, ?f=gif など (Outlook等で見られるパターン)
+      const formatMap = {
+        jpeg: ".jpg", jpg: ".jpg", png: ".png", gif: ".gif",
+        webp: ".webp", bmp: ".bmp", tiff: ".tiff", svg: ".svg",
+        avif: ".avif", heic: ".heic", heif: ".heif",
+      };
+      for (const param of ["format", "type", "f", "ext", "imageformat"]) {
+        const val = (parsed.searchParams.get(param) || "").toLowerCase();
+        if (formatMap[val]) return "image" + formatMap[val];
+      }
+
+      return "image";
     } catch (e) {
       return "image";
     }
